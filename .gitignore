@@ -1,0 +1,5 @@
+*.keystore
+tools/
+build/
+app/src/main/jniLibs/
+*.apk
