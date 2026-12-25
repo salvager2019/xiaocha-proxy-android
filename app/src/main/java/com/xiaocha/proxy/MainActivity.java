@@ -212,7 +212,9 @@ public class MainActivity extends Activity {
         test.setOnClickListener(v -> {
             test.setText("测速中…"); test.setEnabled(false);
             new Thread(() -> {
+                java.lang.Process tmp = ProxyVpnService.startCoreForTest(this);
                 for (Store.Node n : store.nodes) n.delay = nodeDelay(n);
+                if (tmp != null) tmp.destroy();
                 ui.post(() -> { test.setText("全部测速"); test.setEnabled(true); render.run(); });
             }).start();
         });
@@ -290,7 +292,7 @@ public class MainActivity extends Activity {
         boolean global = store.prefs().getBoolean("globalMode", true);
         l.addView(switchRow("全局模式（关=规则分流）", global,
                 on -> store.prefs().edit().putBoolean("globalMode", on).apply()));
-        TextView info = tv("\n版本 0.1.2 原型\n内核 Mihomo v1.19.36（arm64）\n支持 NaiveProxy、数独 v2、Hy2、TUIC、\nVLESS/Reality、VMess、Trojan、SS、WireGuard 等\n（以订阅节点协议与服务端为准）\n\nsing-box 第二内核：下一版加入\n本地代理端口 127.0.0.1:7890（mixed）", 13, sub());
+        TextView info = tv("\n版本 0.1.3 原型\n内核 Mihomo v1.19.36（arm64）\n支持 NaiveProxy、数独 v2、Hy2、TUIC、\nVLESS/Reality、VMess、Trojan、SS、WireGuard 等\n（以订阅节点协议与服务端为准）\n\nsing-box 第二内核：下一版加入\n本地代理端口 127.0.0.1:7890（mixed）", 13, sub());
         l.addView(info);
         return scroll(l);
     }

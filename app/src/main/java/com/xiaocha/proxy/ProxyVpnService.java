@@ -88,6 +88,39 @@ public class ProxyVpnService extends VpnService {
         return false;
     }
 
+
+    /** 测速用：未连接时临时拉起内核（不建 VPN），测完由调用方销毁；已连接返回 null */
+    public static java.lang.Process startCoreForTest(android.content.Context ctx) {
+        try {
+            HttpURLConnection c = (HttpURLConnection) new URL("http://127.0.0.1:9090/version").openConnection();
+            c.setConnectTimeout(800); c.setReadTimeout(800);
+            if (c.getResponseCode() == 200) return null;
+        } catch (Exception ignored) {}
+        try {
+            Store store = new Store(ctx);
+            File dir = ctx.getFilesDir();
+            File cfg = new File(dir, "config.yaml");
+            try (FileOutputStream o = new FileOutputStream(cfg)) {
+                o.write(store.buildConfig(true).getBytes(StandardCharsets.UTF_8));
+            }
+            String coreBin = ctx.getApplicationInfo().nativeLibraryDir + "/libmihomo.so";
+            java.lang.Process proc = new ProcessBuilder(coreBin, "-d", dir.getAbsolutePath(), "-f", cfg.getAbsolutePath())
+                    .redirectErrorStream(true).start();
+            new Thread(() -> { try { proc.getInputStream().transferTo(java.io.OutputStream.nullOutputStream()); } catch (Exception ignored) {} }).start();
+            long end = System.currentTimeMillis() + 10000;
+            while (System.currentTimeMillis() < end) {
+                try {
+                    HttpURLConnection c = (HttpURLConnection) new URL("http://127.0.0.1:9090/version").openConnection();
+                    c.setConnectTimeout(800); c.setReadTimeout(800);
+                    if (c.getResponseCode() == 200) return proc;
+                } catch (Exception ignored) {}
+                Thread.sleep(300);
+            }
+            proc.destroy();
+        } catch (Exception ignored) {}
+        return null;
+    }
+
     /** 通过外部控制器切换当前节点（组名小茶选择；完整订阅则尝试常见组名） */
     public static void selectNode(String name) {
         if (name == null || name.isEmpty()) return;

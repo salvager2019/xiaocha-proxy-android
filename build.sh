@@ -7,7 +7,7 @@ AJ=tools/android-34/android.jar
 rm -rf build && mkdir -p build/classes build/res
 $BT/aapt2 compile --dir app/src/main/res -o build/res.zip
 $BT/aapt2 link -o build/base.apk -I $AJ --manifest app/src/main/AndroidManifest.xml build/res.zip \
-  --min-sdk-version 26 --target-sdk-version 34 --version-code 3 --version-name 0.1.2
+  --min-sdk-version 26 --target-sdk-version 34 --version-code 4 --version-name 0.1.3
 javac -source 11 -target 11 -cp $AJ:tools/hev/classes.jar \
   -d build/classes $(find app/src/main/java -name "*.java") 2>&1 | grep -v warning || true
 cd build/classes && jar cf ../app.jar . && cd ../..
@@ -22,7 +22,7 @@ if [ ! -f xiaocha-release.keystore ]; then
     -validity 10000 -storepass xiaocha2026 -keypass xiaocha2026 \
     -dname "CN=XiaoCha, O=XiaoChaSoftware, C=CN" >/dev/null 2>&1
 fi
-OUT="$HOME/workspace/your_files/xiaocha-proxy-android-v0.1.2-20261225.apk"
+OUT="$HOME/workspace/your_files/xiaocha-proxy-android-v0.1.3-20261225.apk"
 $BT/apksigner sign --ks xiaocha-release.keystore --ks-pass pass:xiaocha2026 \
   --key-pass pass:xiaocha2026 --out "$OUT" build/aligned.apk
 $BT/apksigner verify --verbose "$OUT" | head -5
