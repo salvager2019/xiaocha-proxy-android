@@ -292,7 +292,7 @@ public class MainActivity extends Activity {
         boolean global = store.prefs().getBoolean("globalMode", true);
         l.addView(switchRow("全局模式（关=规则分流）", global,
                 on -> store.prefs().edit().putBoolean("globalMode", on).apply()));
-        TextView info = tv("\n版本 0.1.3 原型\n内核 Mihomo v1.19.36（arm64）\n支持 NaiveProxy、数独 v2、Hy2、TUIC、\nVLESS/Reality、VMess、Trojan、SS、WireGuard 等\n（以订阅节点协议与服务端为准）\n\nsing-box 第二内核：下一版加入\n本地代理端口 127.0.0.1:7890（mixed）", 13, sub());
+        TextView info = tv("\n版本 0.1.4\n内核 Mihomo v1.19.36（arm64）\n支持 NaiveProxy、数独 v2、Hy2、TUIC、\nVLESS/Reality、VMess、Trojan、SS、WireGuard 等\n（以订阅节点协议与服务端为准）\n\nsing-box 第二内核：下一版加入\n本地代理端口 127.0.0.1:7890（mixed）\n\n版权所有 © 小茶软件说", 13, sub());
         l.addView(info);
         return scroll(l);
     }
